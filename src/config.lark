@@ -1,0 +1,29 @@
+start: declaration* value
+
+declaration: _GLOBAL NAME "=" value
+
+?value: NUMBER -> number
+      | STRING -> string
+      | array
+      | table
+      | reference
+
+array: "({" (value ("," value)*)? "})"
+table: "table([" (entry ("," entry)*)? "])"
+entry: NAME "=" value
+reference: REFERENCE
+
+_GLOBAL: /global(?![a-zA-Z0-9])/
+NAME: /[a-zA-Z][a-zA-Z0-9]*/
+NUMBER: /\d*\.\d+/
+STRING: /"[^"\r\n]*"/
+
+REFERENCE: /\$[a-zA-Z][a-zA-Z0-9]*\$/
+
+LINE_COMMENT: /\|\|[^\r\n]*/
+BLOCK_COMMENT: /\/#(?s:.*?)#\//
+
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
